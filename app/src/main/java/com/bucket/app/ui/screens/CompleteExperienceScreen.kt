@@ -220,7 +220,8 @@ fun CompleteExperienceScreen(
                     Text(
                         text = "Save this memory",
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp
+                        fontSize = 15.sp,
+                        color = SurfaceWhite
                     )
                 }
             }
