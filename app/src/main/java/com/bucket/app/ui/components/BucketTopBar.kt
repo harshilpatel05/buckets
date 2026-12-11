@@ -7,30 +7,28 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bucket.app.ui.theme.AvatarBgH
 import com.bucket.app.ui.theme.PrimaryBlack
 import com.bucket.app.ui.theme.SurfaceNeutral
+import com.bucket.app.ui.theme.SurfaceWhite
 import com.bucket.app.ui.theme.TextPrimary
 import com.bucket.app.ui.theme.TextSecondary
 
 @Composable
 fun MainTopBar(
     avatarInitial: String = "H",
-    onSearchClick: () -> Unit = {},
+    activeFilterCount: Int = 0,
     onProfileClick: () -> Unit = {},
     onFilterClick: () -> Unit = {}
 ) {
@@ -42,24 +40,7 @@ fun MainTopBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Search Circle Icon Button
-        Box(
-            modifier = Modifier
-                .size(44.dp)
-                .clip(CircleShape)
-                .background(SurfaceNeutral)
-                .clickable { onSearchClick() },
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = "Search",
-                tint = PrimaryBlack,
-                modifier = Modifier.size(20.dp)
-            )
-        }
-
-        // Center Profile Avatar Circle
+        // Left Profile Avatar Circle
         Box(
             modifier = Modifier
                 .size(44.dp)
@@ -76,21 +57,40 @@ fun MainTopBar(
             )
         }
 
-        // Filter Circle Icon Button
+        // Right Filter Circle Icon Button with Badge Count if filters are active
         Box(
             modifier = Modifier
                 .size(44.dp)
                 .clip(CircleShape)
-                .background(SurfaceNeutral)
+                .background(if (activeFilterCount > 0) PrimaryBlack else SurfaceNeutral)
                 .clickable { onFilterClick() },
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.Outlined.FilterList,
                 contentDescription = "Filter",
-                tint = PrimaryBlack,
+                tint = if (activeFilterCount > 0) SurfaceWhite else PrimaryBlack,
                 modifier = Modifier.size(20.dp)
             )
+
+            // Small badge overlay if active filters exist
+            if (activeFilterCount > 0) {
+                Box(
+                    modifier = Modifier
+                        .size(16.dp)
+                        .align(Alignment.TopEnd)
+                        .clip(CircleShape)
+                        .background(SurfaceWhite),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "$activeFilterCount",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 10.sp,
+                        color = PrimaryBlack
+                    )
+                }
+            }
         }
     }
 }

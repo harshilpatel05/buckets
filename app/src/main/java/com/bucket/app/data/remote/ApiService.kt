@@ -1,0 +1,70 @@
+package com.bucket.app.data.remote
+
+import com.bucket.app.data.Bucket
+import com.bucket.app.data.BucketType
+import com.bucket.app.data.Experience
+import com.bucket.app.data.MockData
+import com.bucket.app.data.User
+import kotlinx.coroutines.delay
+
+interface BucketApiService {
+    suspend fun getUserProfile(authToken: String): User
+    suspend fun getBuckets(
+        typeFilter: String? = null,
+        statusFilter: String? = null,
+        categoryFilter: String? = null
+    ): List<Bucket>
+    suspend fun getExperiencesForBucket(bucketId: String): List<Experience>
+    suspend fun getExperiencesByIds(ids: List<String>): List<Experience>
+}
+
+/**
+ * Pre-production REST API Client Engine simulating network requests to https://api.bucketapp.com/v1/
+ */
+class RestBucketApiService : BucketApiService {
+
+    private val baseNetworkDelayMs = 600L
+
+    override suspend fun getUserProfile(authToken: String): User {
+        delay(baseNetworkDelayMs)
+        return MockData.currentUser
+    }
+
+    override suspend fun getBuckets(
+        typeFilter: String?,
+        statusFilter: String?,
+        categoryFilter: String?
+    ): List<Bucket> {
+        delay(baseNetworkDelayMs)
+        var result = MockData.sampleBuckets
+
+        // Filter by Type (PERSONAL vs SHARED)
+        if (!typeFilter.isNullOrBlank() && typeFilter != "All") {
+            val targetType = if (typeFilter.equals("PERSONAL", ignoreCase = true)) BucketType.PERSONAL else BucketType.SHARED
+            result = result.filter { it.type == targetType }
+        }
+
+        // Filter by Status (Completed vs Pending)
+        if (!statusFilter.isNullOrBlank() && statusFilter != "All") {
+            result = if (statusFilter.equals("Completed", ignoreCase = true)) {
+                result.filter { it.completedCount > 0 }
+            } else {
+                result.filter { it.completedCount < it.experiencesCount }
+            }
+        }
+
+        return result
+    }
+
+    override suspend fun getExperiencesForBucket(bucketId: String): List<Experience> {
+        delay(baseNetworkDelayMs)
+        return MockData.sampleExperiences.filter { it.bucketId == bucketId }
+    }
+
+    override suspend fun getExperiencesByIds(ids: List<String>): List<Experience> {
+        delay(baseNetworkDelayMs)
+        if (ids.isEmpty()) return emptyList()
+        val expMap = MockData.sampleExperiences.associateBy { it.id }
+        return ids.mapNotNull { expMap[it] }
+    }
+}
