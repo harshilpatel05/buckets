@@ -59,7 +59,8 @@ object MockData {
             coverImageUrl = IMAGE_MOUNTAIN_HIKE,
             experiencesCount = 15,
             completedCount = 4,
-            sharedWithSummary = "Shared · with Mira + 2"
+            sharedWithSummary = "Shared · with Mira + 2",
+            members = listOf("M", "A")
         )
     )
 

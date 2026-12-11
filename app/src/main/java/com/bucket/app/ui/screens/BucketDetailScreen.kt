@@ -39,6 +39,9 @@ fun BucketDetailScreen(
     var selectedFilter by remember { mutableStateOf("All 12") }
     val filters = listOf("All 12", "To try 09", "Completed 03")
 
+    // Stateful members list for interactive adding/toggling between Variant 1 and Variant 2
+    var membersList by remember { mutableStateOf(bucket.members) }
+
     Scaffold(
         topBar = {
             DetailTopBar(
@@ -96,8 +99,10 @@ fun BucketDetailScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Collaborators Section: "Who would you go with?" (Only visible if bucket is SHARED)
+            // Collaborators Section (Only visible if bucket is SHARED)
             if (bucket.type == BucketType.SHARED) {
+                val hasMembers = membersList.isNotEmpty()
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -105,49 +110,62 @@ fun BucketDetailScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    // Title and Subtitle depending on whether friends are added
                     Column {
                         Text(
-                            text = "Who would you go with?",
+                            text = if (hasMembers) "Added Friends" else "Who would you go with?",
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp,
                             color = TextPrimary
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Add friends when you're ready to plan.",
+                            text = if (hasMembers) "Friends collaborating in this bucket." else "Add friends when you're ready to plan.",
                             fontWeight = FontWeight.Normal,
                             fontSize = 12.sp,
                             color = TextSecondary
                         )
                     }
 
-                    Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
-                        Box(
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(CircleShape)
-                                .background(AvatarBgM),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("M", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
+                    // Avatar Group with plus button
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy((-8).dp)
+                    ) {
+                        membersList.forEach { initial ->
+                            Box(
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(CircleShape)
+                                    .background(if (initial == "M") AvatarBgM else AvatarBgA),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = initial,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 12.sp,
+                                    color = TextPrimary
+                                )
+                            }
                         }
+
+                        // '+' Add Friend Button (toggles/adds members dynamically for interaction)
                         Box(
                             modifier = Modifier
                                 .size(32.dp)
                                 .clip(CircleShape)
-                                .background(AvatarBgA),
+                                .background(SurfaceNeutral)
+                                .clickable {
+                                    membersList = if (hasMembers) emptyList() else listOf("M", "A")
+                                },
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("A", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
-                        }
-                        Box(
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(CircleShape)
-                                .background(SurfaceNeutral),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(Icons.Default.Add, contentDescription = "Add friend", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = "Add friend",
+                                tint = TextSecondary,
+                                modifier = Modifier.size(16.dp)
+                            )
                         }
                     }
                 }

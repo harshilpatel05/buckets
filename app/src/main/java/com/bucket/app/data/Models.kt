@@ -27,7 +27,8 @@ data class Bucket(
     val experiencesCount: Int,
     val completedCount: Int,
     val subtitle: String = "",
-    val sharedWithSummary: String = ""
+    val sharedWithSummary: String = "",
+    val members: List<String> = emptyList()
 )
 
 data class Experience(
