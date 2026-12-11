@@ -30,7 +30,7 @@ fun MainTopBar(
     avatarInitial: String = "H",
     activeFilterCount: Int = 0,
     onProfileClick: () -> Unit = {},
-    onFilterClick: () -> Unit = {}
+    onFilterClick: () -> Unit = {},
 ) {
     Row(
         modifier = Modifier
@@ -84,7 +84,7 @@ fun MainTopBar(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "$activeFilterCount",
+                        text = activeFilterCount.toString(),
                         fontWeight = FontWeight.Bold,
                         fontSize = 10.sp,
                         color = PrimaryBlack
@@ -101,7 +101,7 @@ fun DetailTopBar(
     onBackClick: () -> Unit,
     onMoreClick: (() -> Unit)? = null,
     actionText: String? = null,
-    onActionClick: (() -> Unit)? = null
+    onActionClick: (() -> Unit)? = null,
 ) {
     Row(
         modifier = Modifier
@@ -136,7 +136,7 @@ fun DetailTopBar(
         }
 
         // Right side action: either circle '···' button or uppercase text action button
-        if (actionText != null && onActionClick != null) {
+        if ((actionText != null) && (onActionClick != null)) {
             Text(
                 text = actionText.uppercase(),
                 fontWeight = FontWeight.Bold,
@@ -170,7 +170,7 @@ fun DetailTopBar(
 
 @Composable
 fun ProfileTopBar(
-    onSettingsClick: () -> Unit = {}
+    onSettingsClick: () -> Unit = {},
 ) {
     Row(
         modifier = Modifier

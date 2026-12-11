@@ -13,7 +13,7 @@ import java.util.Calendar
 
 class HomeViewModel(
     private val userRepository: UserRepository,
-    private val bucketRepository: BucketRepository
+    private val bucketRepository: BucketRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
@@ -33,8 +33,7 @@ class HomeViewModel(
             if (!isRefresh) {
                 _uiState.value = HomeUiState.Loading
             } else {
-                val current = _uiState.value
-                if (current is HomeUiState.Success) {
+                (_uiState.value as? HomeUiState.Success)?.let { current ->
                     _uiState.value = current.copy(isRefreshing = true)
                 }
             }
@@ -88,8 +87,7 @@ class HomeViewModel(
     }
 
     private fun computeGreetingTimeOfDay(): String {
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        return when (hour) {
+        return when (Calendar.getInstance().get(Calendar.HOUR_OF_DAY)) {
             in 5..11 -> "GOOD MORNING"
             in 12..16 -> "GOOD AFTERNOON"
             else -> "GOOD EVENING"

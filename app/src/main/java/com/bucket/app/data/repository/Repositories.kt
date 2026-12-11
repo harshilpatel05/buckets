@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.flow
 
 open class UserRepository(
     private val apiService: BucketApiService,
-    private val sessionManager: AuthAndSessionManager
+    private val sessionManager: AuthAndSessionManager,
 ) {
     open suspend fun getUserProfile(): Result<User> {
         return runCatching {
@@ -23,12 +23,12 @@ open class UserRepository(
 
 open class BucketRepository(
     private val apiService: BucketApiService,
-    private val sessionManager: AuthAndSessionManager
+    private val sessionManager: AuthAndSessionManager,
 ) {
     open suspend fun getHomeScreenBuckets(
         typeFilter: String? = null,
         statusFilter: String? = null,
-        categoryFilter: String? = null
+        categoryFilter: String? = null,
     ): Result<List<Bucket>> {
         return runCatching {
             apiService.getBuckets(typeFilter, statusFilter, categoryFilter)

@@ -26,6 +26,7 @@ import com.bucket.app.data.repository.UserRepository
 import com.bucket.app.ui.components.*
 import com.bucket.app.ui.screens.home.*
 import com.bucket.app.ui.theme.*
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -33,7 +34,7 @@ fun HomeScreen(
     onNavigateToBucketDetail: (String) -> Unit,
     onNavigateToExperienceDetail: (String) -> Unit = {},
     onNavigateToTab: (BottomTab) -> Unit,
-    viewModel: HomeViewModel? = null
+    viewModel: HomeViewModel? = null,
 ) {
     val context = LocalContext.current.applicationContext
     val homeViewModel = viewModel ?: remember {
@@ -221,7 +222,7 @@ fun HomeScreen(
                                 color = TextPrimary
                             )
                             Text(
-                                text = String.format("%02d / %02d", homeViewModel.carouselIndex + 1, state.buckets.size),
+                                text = String.format(Locale.getDefault(), "%02d / %02d", homeViewModel.carouselIndex + 1, state.buckets.size),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 10.sp,
                                 letterSpacing = 1.sp,

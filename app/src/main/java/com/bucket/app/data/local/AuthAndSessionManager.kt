@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.map
 
 val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "bucket_preferences")
 
+@Suppress("unused")
 open class AuthAndSessionManager(private val context: Context? = null) {
 
     companion object {
