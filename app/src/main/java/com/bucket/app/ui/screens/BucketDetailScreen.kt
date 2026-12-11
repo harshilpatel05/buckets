@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -23,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bucket.app.data.BucketType
 import com.bucket.app.data.MockData
 import com.bucket.app.ui.components.*
 import com.bucket.app.ui.theme.*
@@ -96,62 +96,66 @@ fun BucketDetailScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Collaborators Section: "Who would you go with?" (Moved from Experience Detail to Bucket Page)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        text = "Who would you go with?",
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp,
-                        color = TextPrimary
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "Add friends when you're ready to plan.",
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 12.sp,
-                        color = TextSecondary
-                    )
+            // Collaborators Section: "Who would you go with?" (Only visible if bucket is SHARED)
+            if (bucket.type == BucketType.SHARED) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            text = "Who would you go with?",
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 15.sp,
+                            color = TextPrimary
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = "Add friends when you're ready to plan.",
+                            fontWeight = FontWeight.Normal,
+                            fontSize = 12.sp,
+                            color = TextSecondary
+                        )
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(AvatarBgM),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("M", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(AvatarBgA),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("A", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(SurfaceNeutral),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(Icons.Default.Add, contentDescription = "Add friend", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                        }
+                    }
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .clip(CircleShape)
-                            .background(AvatarBgM),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("M", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
-                    }
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .clip(CircleShape)
-                            .background(AvatarBgA),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("A", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
-                    }
-                    Box(
-                        modifier = Modifier
-                            .size(32.dp)
-                            .clip(CircleShape)
-                            .background(SurfaceNeutral),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = "Add friend", tint = TextSecondary, modifier = Modifier.size(16.dp))
-                    }
-                }
+                Spacer(modifier = Modifier.height(28.dp))
+            } else {
+                Spacer(modifier = Modifier.height(4.dp))
             }
-
-            Spacer(modifier = Modifier.height(28.dp))
 
             // Section Header: "Experiences" + "+ Add Experience" CTA on right
             Row(
@@ -245,7 +249,7 @@ fun BucketDetailScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "PRIVATE · ONLY YOU CAN SEE THIS BUCKET",
+                    text = if (bucket.type == BucketType.PERSONAL) "PRIVATE · ONLY YOU CAN SEE THIS BUCKET" else "SHARED · ONLY BUCKET MEMBERS CAN SEE IT",
                     fontWeight = FontWeight.Bold,
                     fontSize = 10.sp,
                     letterSpacing = 1.1.sp,
