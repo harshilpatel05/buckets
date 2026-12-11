@@ -1,18 +1,25 @@
 package com.bucket.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -85,6 +92,63 @@ fun BucketDetailScreen(
                     completedCount = bucket.completedCount,
                     totalCount = bucket.experiencesCount
                 )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Collaborators Section: "Who would you go with?" (Moved from Experience Detail to Bucket Page)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text(
+                        text = "Who would you go with?",
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 15.sp,
+                        color = TextPrimary
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = "Add friends when you're ready to plan.",
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 12.sp,
+                        color = TextSecondary
+                    )
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(AvatarBgM),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("M", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(AvatarBgA),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("A", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = TextPrimary)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(SurfaceNeutral),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(Icons.Default.Add, contentDescription = "Add friend", tint = TextSecondary, modifier = Modifier.size(16.dp))
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.height(28.dp))

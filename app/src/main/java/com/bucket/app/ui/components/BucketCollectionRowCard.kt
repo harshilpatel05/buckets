@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.bucket.app.data.Bucket
+import com.bucket.app.data.BucketType
 import com.bucket.app.ui.theme.BorderLight
 import com.bucket.app.ui.theme.SurfaceWhite
 import com.bucket.app.ui.theme.TextPrimary
@@ -70,16 +72,33 @@ fun BucketCollectionRowCard(
             Column(
                 modifier = Modifier.weight(1f)
             ) {
-                Text(
-                    text = bucket.name,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.sp,
-                    color = TextPrimary
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = bucket.name,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 15.sp,
+                        color = TextPrimary
+                    )
+
+                    // Multi-user group icon if bucket is SHARED
+                    if (bucket.type == BucketType.SHARED) {
+                        Icon(
+                            imageVector = Icons.Outlined.Group,
+                            contentDescription = "Shared bucket",
+                            tint = TextSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+
                 Spacer(modifier = Modifier.height(3.dp))
+
+                // Consistent format for all buckets: "X experiences · Y completed"
                 Text(
-                    text = if (bucket.sharedWithSummary.isNotEmpty()) bucket.sharedWithSummary
-                           else "${bucket.experiencesCount} experiences · ${bucket.completedCount} completed",
+                    text = "${bucket.experiencesCount} experiences · ${bucket.completedCount} completed",
                     fontWeight = FontWeight.Normal,
                     fontSize = 12.sp,
                     color = TextSecondary
