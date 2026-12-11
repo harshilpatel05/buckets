@@ -1,8 +1,11 @@
 package com.bucket.app.data.remote
 
 import com.bucket.app.data.Bucket
+import com.bucket.app.data.BucketInvitation
 import com.bucket.app.data.BucketType
 import com.bucket.app.data.Experience
+import com.bucket.app.data.FriendActivity
+import com.bucket.app.data.FriendMoment
 import com.bucket.app.data.MockData
 import com.bucket.app.data.User
 import kotlinx.coroutines.delay
@@ -17,6 +20,10 @@ interface BucketApiService {
     ): List<Bucket>
     suspend fun getExperiencesForBucket(bucketId: String): List<Experience>
     suspend fun getExperiencesByIds(ids: List<String>): List<Experience>
+    suspend fun getFriendMoments(): List<FriendMoment>
+    suspend fun getFriendActivities(): List<FriendActivity>
+    suspend fun getPendingInvitations(): List<BucketInvitation>
+    suspend fun acceptInvitation(invitationId: String): Boolean
 }
 
 /**
@@ -26,6 +33,7 @@ interface BucketApiService {
 class RestBucketApiService : BucketApiService {
 
     private val baseNetworkDelayMs = 600L
+    private val mutableInvitations = MockData.sampleInvitations.toMutableList()
 
     override suspend fun getUserProfile(authToken: String): User {
         delay(baseNetworkDelayMs.milliseconds)
@@ -68,5 +76,25 @@ class RestBucketApiService : BucketApiService {
         if (ids.isEmpty()) return emptyList()
         val expMap = MockData.sampleExperiences.associateBy { it.id }
         return ids.mapNotNull { expMap[it] }
+    }
+
+    override suspend fun getFriendMoments(): List<FriendMoment> {
+        delay(baseNetworkDelayMs.milliseconds)
+        return MockData.sampleFriendMoments
+    }
+
+    override suspend fun getFriendActivities(): List<FriendActivity> {
+        delay(baseNetworkDelayMs.milliseconds)
+        return MockData.sampleActivities
+    }
+
+    override suspend fun getPendingInvitations(): List<BucketInvitation> {
+        delay(baseNetworkDelayMs.milliseconds)
+        return mutableInvitations.toList()
+    }
+
+    override suspend fun acceptInvitation(invitationId: String): Boolean {
+        delay(baseNetworkDelayMs.milliseconds)
+        return mutableInvitations.removeAll { it.id == invitationId }
     }
 }
